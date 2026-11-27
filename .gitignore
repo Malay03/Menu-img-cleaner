@@ -1,0 +1,6 @@
+node_modules
+dist
+.e2e
+uploads
+*.log
+.env

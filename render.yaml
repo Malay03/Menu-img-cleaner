@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: menu-image-cleaner
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Team password (recommended). Set the value in the Render dashboard.
+      - key: ACCESS_PASSWORD
+        sync: false
+      # Cloudflare R2 (or any S3-compatible bucket) for the cleaned photos.
+      # Render's free disk is wiped on every restart, so photo links would break without this.
+      - key: STORAGE
+        value: s3
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: ALLOWED_IMAGE_HOSTS
+        value: zmtcdn.com
